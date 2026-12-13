@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: "Sarabun", system-ui, -apple-system, sans-serif;
+    --font-display: "Sarabun", system-ui, -apple-system, sans-serif;
+    --radius: 0.625rem;
+
+    /* MP Facilities Brand Palette */
+    --background: 214 23% 94%;     /* #ECEFF3 */
+    --foreground: 223 17% 16%;      /* #21252f */
+
+    --card: 214 23% 94%;           /* #ECEFF3 */
+    --card-foreground: 223 17% 16%;
+
+    --popover: 214 23% 94%;
+    --popover-foreground: 223 17% 16%;
+
+    --primary: 222 97% 52%;         /* #0f57fb MP Blue */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 226 52% 30%;       /* #243673 MP Deep Blue */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 214 23% 94%;          /* #ECEFF3 */
+    --muted-foreground: 210 5% 30%; /* #484c50 */
+
+    --accent: 222 97% 52%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 224 100% 87%;         /* #BFD1FF */
+    --input: 224 40% 88%;
+    --ring: 222 97% 52%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #21252f;
+  }
+}
+
+/* MP Facilities Eyebrow Label */
+.eyebrow {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 12px;
+  color: #0f57fb;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0f57fb;
+  display: inline-block;
+}
+
+/* Marquee Animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Modern FAQ Accordion (<details>) Styling */
+.mp-faq-summary {
+  list-style: none;
+}
+.mp-faq-summary::-webkit-details-marker {
+  display: none;
+}
+.mp-faq-summary::before {
+  content: "+";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: #f3f7ff;
+  color: #0f57fb;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.mp-faq-details[open] > .mp-faq-summary::before {
+  content: "−";
+  background-color: #0f57fb;
+  color: #ffffff;
+}
+
+.mp-faq-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+.mp-faq-details:not([open])::details-content {
+  block-size: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mp-faq-details::details-content {
+    transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/*
+ * Ensure bottom-right SyncBot chatbot embed never overlaps the mobile bottom
+ * navigation tab bar (< lg / 1024px). On mobile, lift fixed bottom-right
+ * chatbot containers above the 64px tab bar + safe-area inset.
+ */
+@media (max-width: 1023px) {
+  [id*="sync-bot"],
+  [class*="sync-bot"],
+  [id*="syncbot"],
+  [class*="syncbot"],
+  iframe[src*="sync-bot-server"],
+  div[style*="position: fixed"][style*="bottom"][style*="right"] {
+    bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 40 !important;
+  }
+}
+
